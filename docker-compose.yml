@@ -16,9 +16,16 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # Use host networking on Linux so the service can reach host-local Copilot API
-    # Note: network_mode: host only works on Linux hosts and removes port mapping.
-    network_mode: host
+    # Bind to localhost and attach to external nginxNet so a reverse proxy
+    # (nginx) can route traffic. Also add host.docker.internal mapping so
+    # containers can reach the Docker host at the well-known name.
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - default
+      - nginxNet
     # -- Development: mount source for live reload --
     # volumes:
     #   - .:/app
