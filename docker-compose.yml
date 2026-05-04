@@ -16,8 +16,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    ports:
-      - "127.0.0.1:8000:8000"
+    # Use host networking on Linux so the service can reach host-local Copilot API
+    # Note: network_mode: host only works on Linux hosts and removes port mapping.
+    network_mode: host
     # -- Development: mount source for live reload --
     # volumes:
     #   - .:/app
